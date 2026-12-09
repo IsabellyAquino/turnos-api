@@ -64,8 +64,8 @@ using (var scope = app.Services.CreateScope())
     if (!db.Analistas.Any())
     {
         db.Analistas.AddRange(
-            new Turnos.Api.Domain.Analista { Nome = "Isabelly Aquino", Email = "isabelly@linx.com", Ativo = true },
-            new Turnos.Api.Domain.Analista { Nome = "Analista 2", Email = "analista2@linx.com", Ativo = true }
+            new Turnos.Api.Domain.Analista { Nome = "Ana Souza", Email = "ana@example.com", Ativo = true },
+            new Turnos.Api.Domain.Analista { Nome = "Bruno Lima", Email = "bruno@example.com", Ativo = true }
         );
         db.SaveChanges();
     }
@@ -73,7 +73,7 @@ using (var scope = app.Services.CreateScope())
     if (!db.Projetos.Any())
     {
         db.Projetos.AddRange(
-            new Turnos.Api.Domain.Projeto { Nome = "Projeto Xavier", Ativo = true },
+            new Turnos.Api.Domain.Projeto { Nome = "Projeto Genesis", Ativo = true },
             new Turnos.Api.Domain.Projeto { Nome = "Portal do Cliente", Ativo = true }
         );
         db.SaveChanges();
