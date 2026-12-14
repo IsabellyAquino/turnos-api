@@ -1,6 +1,13 @@
 # turnos-frontend
 
-This template should help get you started developing with Vue 3 in Vite.
+Frontend em Vue 3 + Vite do projeto Gestão de Turnos.
+Instruções completas de execução no [README da raiz](../../README.md).
+
+## Scripts
+- `npm run dev`: servidor de desenvolvimento
+- `npm run build`: build de produção
+- `npm run lint`: ESLint (com correção automática)
+- `npm run format`: Prettier
 
 ## Recommended IDE Setup
 
