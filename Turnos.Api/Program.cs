@@ -1,7 +1,6 @@
 
 // Program.cs
 using System.Text.Json.Serialization;
-using System.Linq;                         // Necessário para Any(), AddRange() no seed
 using Microsoft.EntityFrameworkCore;
 using Turnos.Api.Infrastructure;
 using Turnos.Api.Services;
@@ -29,21 +28,21 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 // 5) Configurar CORS para permitir chamadas do frontend em localhost
-    var corsPolicy = "AllowLocalDev";
-    builder.Services.AddCors(opts =>
+var corsPolicy = "AllowLocalDev";
+builder.Services.AddCors(opts =>
+{
+    opts.AddPolicy(corsPolicy, p =>
     {
-        opts.AddPolicy(corsPolicy, p =>
-        {
-            p.WithOrigins(
-                "http://localhost:5173", // Vite padrão
-                "http://localhost:5174"  // caso mude
-            )
-            .AllowAnyHeader()
-            .AllowAnyMethod();
-        });
+        p.WithOrigins(
+            "http://localhost:5173", // Vite padrão
+            "http://localhost:5174"  // caso mude
+        )
+        .AllowAnyHeader()
+        .AllowAnyMethod();
     });
+});
 
-    
+
 var app = builder.Build();
 
 app.UseCors(corsPolicy);
@@ -78,8 +77,8 @@ using (var scope = app.Services.CreateScope())
         );
         db.SaveChanges();
     }
-    
-    
+
+
 }
 
 app.Run();
