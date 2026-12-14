@@ -1,6 +1,6 @@
 @Turnos.Api_HostAddress = http://localhost:5031
 
-GET {{Turnos.Api_HostAddress}}/weatherforecast/
+GET {{Turnos.Api_HostAddress}}/turnos/
 Accept: application/json
 
 ###
